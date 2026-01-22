@@ -1,0 +1,36 @@
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" [routerLink]="['/users']" [queryParams]="{ page: 1 }">
+      <div class="brand-title">Users Directory</div>
+      <div class="brand-subtitle">Reqres Demo</div>
+    </a>
+
+    <div class="spacer"></div>
+
+    <div class="search">
+      <label class="search-label" for="userSearch">Search by ID</label>
+      <div class="search-input-wrap">
+        <input
+          id="userSearch"
+          class="search-input"
+          [formControl]="searchControl"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="e.g., 2"
+        />
+
+        <button
+          type="button"
+          class="clear-btn"
+          *ngIf="searchControl.value"
+          (click)="searchControl.setValue('')"
+          aria-label="Clear search"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- TODO: add a dropdown results - show loading state + result card + not found state -->
+    </div>
+  </div>
+</header>

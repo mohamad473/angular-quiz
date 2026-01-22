@@ -1,0 +1,17 @@
+<section class="page">
+  <button class="back" type="button" (click)="goBack()">← Back</button>
+
+  <h1 class="title">User Details</h1>
+
+  <p class="muted">
+    Placeholder details page. In later branch, fetch via /api/users/:id.
+  </p>
+
+  <div class="info">
+    Route param id: <strong>{{ id() }}</strong>
+  </div>
+
+  <div class="info">
+    Carried page query param (optional): <strong>{{ page() }}</strong>
+  </div>
+</section>
