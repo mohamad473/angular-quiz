@@ -1,0 +1,32 @@
+.page {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+
+  .title {
+    margin: 0 0 8px;
+    font-size: 28px;
+  }
+
+  .muted {
+    margin: 0 0 14px;
+    color: #475569;
+  }
+
+  .actions {
+    margin-bottom: 14px;
+
+    .link {
+      color: #0b4db8;
+      text-decoration: none;
+      font-weight: 600;
+      &hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  .info {
+    color: #0f172a;
+  }
+}

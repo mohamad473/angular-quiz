@@ -1,0 +1,21 @@
+<section class="page">
+  <h1 class="title">Users</h1>
+
+  <p class="muted">
+    Placeholder list page. This branch establishes routing + layout.
+  </p>
+
+  <div class="actions">
+    <a
+      class="link"
+      [routerLink]="['/users', 2]"
+      [queryParams]="{ page: page() }"
+    >
+      Go to details example (id=2)
+    </a>
+  </div>
+
+  <div class="info">
+    Current page query param: <strong>{{ page() }}</strong>
+  </div>
+</section>
