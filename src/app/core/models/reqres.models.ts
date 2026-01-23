@@ -1,3 +1,4 @@
+// user model type
 export type ReqResUser = {
   id: number;
   email: string;
@@ -6,11 +7,17 @@ export type ReqResUser = {
   avatar: string;
 };
 
+// paginated users response type
 export type ReqResUsersPageResponse = {
   page: number;
   per_page: number;
   total: number;
   total_pages: number;
   data: ReqResUser[];
+  support?: { url: string; text: string };
+};
+// single-user response type
+export type ReqResSingleUserResponse = {
+  data: ReqResUser;
   support?: { url: string; text: string };
 };
