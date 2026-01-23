@@ -1,17 +1,47 @@
-<section class="page">
-  <button class="back" type="button" (click)="goBack()">← Back</button>
+<section class="page-surface">
+  <button class="back-btn" type="button" (click)="goBack(vmPageFromSnapshot)">
+    ← Back to Users List
+  </button>
 
-  <h1 class="title">User Details</h1>
+  <ng-container *ngIf="vm$ | async as vm">
+    <!-- Keep back deterministic even if vm not ready -->
+    <ng-container *ngIf="setVmPage(vm.page)"></ng-container>
 
-  <p class="muted">
-    Placeholder details page. In later branch, fetch via /api/users/:id.
-  </p>
+    <h1 class="u-title">User Details</h1>
 
-  <div class="info">
-    Route param id: <strong>{{ id() }}</strong>
-  </div>
+    <div *ngIf="vm.loading" class="u-muted">Loading user...</div>
 
-  <div class="info">
-    Carried page query param (optional): <strong>{{ page() }}</strong>
-  </div>
+    <div *ngIf="vm.error" class="error">
+      Failed to load user. Please try again.
+      <div class="error-actions">
+        <button class="u-btn" type="button" (click)="goBack(vm.page)">
+          Back
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="vm.notFound" class="error">
+      User not found.
+      <div class="error-actions">
+        <button class="u-btn" type="button" (click)="goBack(vm.page)">
+          Back
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="!vm.loading && !vm.error && !vm.notFound" class="details-card">
+      <img
+        class="avatar"
+        [src]="vm.data.data.avatar"
+        [alt]="fullName(vm.data.data)"
+      />
+
+      <div class="name">{{ fullName(vm.data.data) }}</div>
+      <div class="meta">ID: {{ vm.data.data.id }}</div>
+
+      <div class="divider"></div>
+
+      <div class="email">{{ vm.data.data.email }}</div>
+    </div>
+  </ng-container>
 </section>
