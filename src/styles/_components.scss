@@ -1,0 +1,117 @@
+/* App shell helpers */
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-main {
+  padding: var(--s-5) var(--s-4) 48px;
+}
+
+.page-surface {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--s-5);
+}
+
+/* Header matches mock */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--brand);
+  color: var(--brand-contrast);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.app-header__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 14px var(--s-4);
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.app-brand {
+  display: flex;
+  gap: var(--s-3);
+  align-items: baseline;
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-brand__title {
+  font-weight: 800;
+  font-size: var(--fs-5);
+  letter-spacing: 0.2px;
+}
+
+.app-brand__sub {
+  font-size: var(--fs-3);
+  opacity: 0.9;
+}
+
+.app-header__spacer {
+  flex: 1;
+}
+
+/* Search input on blue background */
+.app-search {
+  width: min(380px, 100%);
+  display: grid;
+  gap: 6px;
+}
+
+.app-search__input-wrap {
+  position: relative;
+}
+
+.app-search__input {
+  width: 100%;
+  height: 38px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--on-brand-input-border);
+  background: var(--on-brand-input-bg);
+  color: var(--brand-contrast);
+  padding: 0 36px 0 12px;
+}
+
+.app-search__input::placeholder {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.app-search__input:focus {
+  border-color: var(--on-brand-input-border-focus);
+  background: var(--on-brand-input-bg-focus);
+  outline: none;
+}
+
+.app-search__clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  border: 0;
+  background: rgba(255, 255, 255, 0.22);
+  color: white;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.app-search__clear:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* Mobile header stacking */
+@media (max-width: 640px) {
+  .app-header__inner {
+    flex-wrap: wrap;
+  }
+  .app-search {
+    width: 100%;
+  }
+}

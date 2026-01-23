@@ -1,5 +1,5 @@
-<section class="page">
-  <h1 class="title">Users</h1>
+<section class="page-surface">
+  <h1 class="u-title">Users</h1>
 
   <ng-container *ngIf="vm$ | async as vm">
     <div *ngIf="vm.loading" class="loading">Loading users...</div>
@@ -9,7 +9,7 @@
     </div>
 
     <div *ngIf="!vm.loading && !vm.error" class="grid-wrap">
-      <div class="grid">
+      <div class="u-grid-cards">
         <app-user-card
           *ngFor="let u of vm.data.data"
           [user]="u"
@@ -19,7 +19,7 @@
 
       <div class="pagination">
         <button
-          class="page-btn"
+          class="u-btn"
           type="button"
           [disabled]="vm.data.page <= 1"
           (click)="goToPage(vm.data.page - 1)"
@@ -33,7 +33,7 @@
         </div>
 
         <button
-          class="page-btn"
+          class="u-btn"
           type="button"
           [disabled]="vm.data.page >= vm.data.total_pages"
           (click)="goToPage(vm.data.page + 1)"

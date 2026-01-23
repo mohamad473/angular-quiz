@@ -1,0 +1,18 @@
+@mixin container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--s-4);
+  padding-right: var(--s-4);
+}
+
+@mixin card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+
+@mixin focus-ring($color: rgba(255, 255, 255, 0.35)) {
+  outline: none;
+  box-shadow: 0 0 0 3px $color;
+}

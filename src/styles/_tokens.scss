@@ -1,0 +1,54 @@
+:root {
+  /* Layout */
+  --container-max: 1100px;
+
+  /* Colors */
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+
+  /* Brand (header blue) */
+  --brand: #0b4db8;
+  --brand-2: #0a3f96; /* darker variant */
+  --brand-contrast: #ffffff;
+
+  /* Inputs on brand background */
+  --on-brand-input-bg: rgba(255, 255, 255, 0.12);
+  --on-brand-input-bg-focus: rgba(255, 255, 255, 0.18);
+  --on-brand-input-border: rgba(255, 255, 255, 0.35);
+  --on-brand-input-border-focus: rgba(255, 255, 255, 0.65);
+
+  /* Radius */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+
+  /* Shadows (soft, like the mock) */
+  --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.1);
+
+  /* Spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+
+  /* Typography */
+  --font: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --fs-1: 12px;
+  --fs-2: 13px;
+  --fs-3: 14px;
+  --fs-4: 16px;
+  --fs-5: 18px;
+  --fs-6: 28px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 120ms;
+}
