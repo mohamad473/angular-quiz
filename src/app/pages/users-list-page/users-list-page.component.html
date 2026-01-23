@@ -1,21 +1,46 @@
-<section class="page">
-  <h1 class="title">Users</h1>
+<section class="page-surface">
+  <h1 class="u-title">Users</h1>
 
-  <p class="muted">
-    Placeholder list page. This branch establishes routing + layout.
-  </p>
+  <ng-container *ngIf="vm$ | async as vm">
+    <div *ngIf="vm.loading" class="loading">Loading users...</div>
 
-  <div class="actions">
-    <a
-      class="link"
-      [routerLink]="['/users', 2]"
-      [queryParams]="{ page: page() }"
-    >
-      Go to details example (id=2)
-    </a>
-  </div>
+    <div *ngIf="vm.error" class="error">
+      Failed to load users. Please try again.
+    </div>
 
-  <div class="info">
-    Current page query param: <strong>{{ page() }}</strong>
-  </div>
+    <div *ngIf="!vm.loading && !vm.error" class="grid-wrap">
+      <div class="u-grid-cards">
+        <app-user-card
+          *ngFor="let u of vm.data.data"
+          [user]="u"
+          (cardClick)="openUser(u.id, vm.data.page)"
+        />
+      </div>
+
+      <div class="pagination">
+        <button
+          class="u-btn"
+          type="button"
+          [disabled]="vm.data.page <= 1"
+          (click)="goToPage(vm.data.page - 1)"
+        >
+          ← Previous
+        </button>
+
+        <div class="page-info">
+          Page <strong>{{ vm.data.page }}</strong> of
+          <strong>{{ vm.data.total_pages }}</strong>
+        </div>
+
+        <button
+          class="u-btn"
+          type="button"
+          [disabled]="vm.data.page >= vm.data.total_pages"
+          (click)="goToPage(vm.data.page + 1)"
+        >
+          Next →
+        </button>
+      </div>
+    </div>
+  </ng-container>
 </section>

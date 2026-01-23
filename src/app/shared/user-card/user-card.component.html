@@ -1,0 +1,10 @@
+<button class="card" type="button" (click)="cardClick.emit(user.id)">
+  <img
+    class="avatar"
+    [src]="user.avatar"
+    [alt]="user.first_name + ' ' + user.last_name"
+  />
+
+  <div class="name">{{ user.first_name }} {{ user.last_name }}</div>
+  <div class="meta">ID: {{ user.id }}</div>
+</button>
