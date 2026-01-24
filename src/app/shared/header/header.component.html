@@ -7,12 +7,79 @@
 
     <div class="app-header__spacer"></div>
 
-    <div class="app-search">
+    <div class="app-search" (keydown.escape)="closeDropdown()">
       <div class="app-search__input-wrap">
-        <input class="app-search__input" ... />
-        <button class="app-search__clear" ...>×</button>
+        <input
+          class="app-search__input"
+          [formControl]="searchControl"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="Search by user ID..."
+          (focus)="onFocus()"
+          (blur)="onBlur()"
+          aria-label="Search user by id"
+        />
+
+        <button
+          type="button"
+          class="app-search__clear"
+          *ngIf="searchControl.value"
+          (mousedown)="$event.preventDefault()"
+          (click)="clear()"
+          aria-label="Clear search"
+        >
+          ×
+        </button>
       </div>
-      <!-- later: dropdown -->
+
+      <!-- Dropdown -->
+      <ng-container *ngIf="dropdownOpen">
+        <ng-container *ngIf="vm$ | async as vm">
+          <div class="dropdown">
+            <!-- loading -->
+            <div class="dropdown-row muted" *ngIf="vm.state === 'loading'">
+              Searching user #{{ vm.id }}...
+            </div>
+
+            <!-- found -->
+            <button
+              class="dropdown-row result"
+              type="button"
+              *ngIf="vm.state === 'found'"
+              (mousedown)="$event.preventDefault()"
+              (click)="openUser(vm.user.id)"
+            >
+              <img
+                class="result-avatar"
+                [src]="vm.user.avatar"
+                [alt]="fullName(vm.user)"
+              />
+              <div class="result-meta">
+                <div class="result-title">
+                  #{{ vm.user.id }} {{ fullName(vm.user) }}
+                </div>
+                <div class="result-sub">{{ vm.user.email }}</div>
+              </div>
+              <div class="result-action">Open</div>
+            </button>
+
+            <!-- not found -->
+            <div class="dropdown-row muted" *ngIf="vm.state === 'notfound'">
+              {{ vm.message }}
+            </div>
+
+            <!-- error -->
+            <div class="dropdown-row muted" *ngIf="vm.state === 'error'">
+              {{ vm.message }}
+            </div>
+
+            <!-- typing/idle helper -->
+            <div class="dropdown-row muted" *ngIf="vm.state === 'typing'">
+              Type a numeric ID (e.g., 2)
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
     </div>
   </div>
 </header>
