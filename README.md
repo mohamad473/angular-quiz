@@ -1,59 +1,37 @@
-# AngularQuiz
+# Users Directory (Angular 19)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+A small Angular 19 (standalone) application that lists users from ReqRes with pagination, user details page, instant header search by ID, in-memory caching, and a global loading bar for pending HTTP requests.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Paginated users list from `GET https://reqres.in/api/users?page={page}`
+- User details page from `GET https://reqres.in/api/users/{id}`
+- Instant header search by user ID (debounced, no button)
+- Deterministic navigation:
+  - List: `/users?page=N`
+  - Details: `/users/:id?page=N` (preserves list page)
+- In-memory HTTP caching for GET requests (list pages + single user)
+- Global top loading bar driven by HTTP interceptor
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech Stack
 
-## Code scaffolding
+- Angular 19 (standalone, `app.config.ts`)
+- RxJS for reactive flows (routing, search)
+- SCSS with design tokens + utilities
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## Setup
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Prerequisites
 
-```bash
-ng generate --help
-```
+- Node.js LTS recommended
+- Angular CLI optional (project uses `ng` scripts)
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Install
 
 ```bash
-ng test
+npm install
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
