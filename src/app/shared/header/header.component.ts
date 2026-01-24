@@ -2,7 +2,10 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
+  HostListener,
   inject,
+  ViewChild,
 } from '@angular/core';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -12,17 +15,19 @@ import {
   catchError,
   debounceTime,
   distinctUntilChanged,
-  filter,
   map,
   of,
   startWith,
   switchMap,
-  tap,
 } from 'rxjs';
 
 import { UsersService } from '../../core/services/users.service';
 import { ReqResUser } from '../../core/models/reqres.models';
 
+/**
+ * ViewModel states for the header instant-search dropdown.
+ * These states are mutually exclusive and map directly to UI rendering.
+ */
 type SearchVm =
   | { state: 'idle'; id: number | null; user: null; message: null }
   | { state: 'typing'; id: number | null; user: null; message: null }
@@ -45,34 +50,48 @@ export class HeaderComponent {
   private usersService = inject(UsersService);
   private destroyRef = inject(DestroyRef);
 
+  // Used to detect outside clicks for closing the search / dropdown.
+  @ViewChild('searchRoot', { static: true })
+  searchRoot!: ElementRef<HTMLElement>;
+
+  // Used to programmatically focus the input when expanding the search.
+  @ViewChild('searchInput') searchInput!: ElementRef<HTMLInputElement>;
+
+  // serach is numeric-only (user ID), but stored as string for input handling.
   searchControl = new FormControl<string>('', { nonNullable: true });
 
   dropdownOpen = false;
+  isSearchExpanded = false;
 
-  // We track latest list page so navigation preserves it
+  // Preserved when navigating to user details from search results.
   private currentPage = 1;
 
-  // VM stream for dropdown
+  /**
+   * Reactive ViewModel stream for dropdown rendering.
+   * - Debounces user input
+   * - Validates numeric ID
+   * - Cancels previous requests via switchMap
+   * - Emits explicit UI states
+   */
   vm$ = this.searchControl.valueChanges.pipe(
     startWith(this.searchControl.value),
     map((raw) => raw.trim()),
-    tap((val) => {
-      console.log('Search input:', val);
-      // When empty, revert to idle and close dropdown
-      if (!val) {
-        // keep dropdown state, but show idle
-      }
-    }),
     debounceTime(300),
     distinctUntilChanged(),
+    // Parse and validate numeric ID
     map((val) => {
-      // Parse numeric ID
       const id = Number(val);
       const valid = Number.isFinite(id) && id > 0 && Number.isInteger(id);
       return { val, id: valid ? id : null };
     }),
     switchMap(({ val, id }) => {
-      console.log('Searching for ID:', id);
+      // Close dropdown immediately when input is empty
+      if (!val) {
+        this.dropdownOpen = false;
+      } else {
+        this.dropdownOpen = true;
+      }
+      // Idle state (empty input)
       if (!val) {
         return of<SearchVm>({
           state: 'idle',
@@ -81,7 +100,7 @@ export class HeaderComponent {
           message: null,
         });
       }
-
+      // Typing state (non-numeric or invalid ID)
       if (!id) {
         return of<SearchVm>({
           state: 'typing',
@@ -91,6 +110,8 @@ export class HeaderComponent {
         });
       }
 
+      // Valid ID: fetch user
+      this.dropdownOpen = true;
       return this.usersService.searchUserById(id).pipe(
         map(
           (res) =>
@@ -102,6 +123,7 @@ export class HeaderComponent {
           user: null,
           message: null,
         } as SearchVm),
+        // Treat 404 as "not found" instead of an error
         catchError((err) => {
           if (err?.status === 404) {
             return of<SearchVm>({
@@ -111,6 +133,7 @@ export class HeaderComponent {
               message: `No user found with ID ${id}.`,
             });
           }
+          // Any other error is treated as a generic failure
           return of<SearchVm>({
             state: 'error',
             id,
@@ -124,7 +147,10 @@ export class HeaderComponent {
   );
 
   constructor() {
-    // Track current page from URL so we can preserve it when navigating
+    /**
+     * Track current list page from query params
+     * This ensures navigation from search → details → back and preserves pagination context
+     */
     this.route.queryParamMap
       .pipe(
         map((pm) => {
@@ -138,36 +164,89 @@ export class HeaderComponent {
       .subscribe((p) => (this.currentPage = p));
   }
 
+  /**
+   * Utility to format full name from user object.
+   * @param u User object with first_name and last_name
+   * @returns Full name string
+   */
   fullName(u: { first_name: string; last_name: string }): string {
     return `${u.first_name} ${u.last_name}`;
   }
 
+  /**
+   * Opens dropdown only if there is existing input.
+   * @returns void
+   */
   onFocus(): void {
-    // Open dropdown on focus if there is input (or show typing helper)
-    this.dropdownOpen = true;
-  }
-
-  onBlur(): void {
-    // Close dropdown on blur, but allow click on dropdown items:
-    // we preventDefault on mousedown in dropdown items, so blur occurs after click
-    // Still close after a tiny delay to avoid flicker.
-    setTimeout(() => (this.dropdownOpen = false), 120);
-  }
-
-  closeDropdown(): void {
+    if (this.searchControl.value) {
+      this.dropdownOpen = true;
+      return;
+    }
     this.dropdownOpen = false;
   }
 
+  /**
+   * Uses a short delay to allow dropdown clicks
+   * mousedown handlers prevent premature blur cancellation.
+   */
+  onBlur(): void {
+    setTimeout(() => {
+      if (!this.searchControl.value) {
+        this.closeSearch();
+      } else {
+        this.dropdownOpen = false;
+      }
+    }, 120);
+  }
+
+  /** Clears search input and closes dropdown */
   clear(): void {
     this.searchControl.setValue('');
     this.dropdownOpen = false;
   }
 
+  /**
+   * Navigate to user details page while preserving list page context.
+   * @param id User ID
+   */
   openUser(id: number): void {
-    // Preserve page query param if present
     this.router.navigate(['/users', id], {
       queryParams: { page: this.currentPage },
     });
     this.dropdownOpen = false;
+  }
+
+  /**
+   * Expands the search input from icon-only state
+   */
+  openSearch(): void {
+    this.isSearchExpanded = true;
+    this.dropdownOpen = false;
+
+    // Focus after animation frame
+    setTimeout(() => {
+      this.searchInput?.nativeElement.focus();
+    }, 0);
+  }
+
+  /**
+   * Collapses the search back to icon-only state
+   * and resets input + dropdown.
+   */
+  closeSearch(): void {
+    this.isSearchExpanded = false;
+    this.dropdownOpen = false;
+    this.searchControl.setValue('');
+  }
+
+  // Closes the search entirely when clicking outside the search container.
+  @HostListener('document:mousedown', ['$event'])
+  onDocumentMouseDown(event: MouseEvent): void {
+    if (!this.isSearchExpanded) return;
+
+    const target = event.target as Node;
+    if (!this.searchRoot.nativeElement.contains(target)) {
+      this.closeSearch();
+    }
   }
 }
