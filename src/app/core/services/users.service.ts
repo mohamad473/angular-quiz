@@ -23,4 +23,8 @@ export class UsersService {
       `${this.baseUrl}/users/${id}`,
     );
   }
+
+  searchUserById(id: number) {
+    return this.getUserById(id);
+  }
 }
