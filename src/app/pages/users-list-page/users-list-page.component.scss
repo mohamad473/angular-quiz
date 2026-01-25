@@ -73,7 +73,7 @@
   }
 }
 
-/* Reduced motion support */
+// Reduced motion support
 @media (prefers-reduced-motion: reduce) {
   .user-card-skeleton {
     animation: none;

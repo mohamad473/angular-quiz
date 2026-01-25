@@ -1,16 +1,31 @@
 <section class="page-surface">
   <button class="back-btn" type="button" (click)="goBack(vmPageFromSnapshot)">
-    ← Back to Users List
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    Back to Users List
   </button>
 
   <ng-container *ngIf="vm$ | async as vm">
-    <!-- Keep back deterministic even if vm not ready -->
     <ng-container *ngIf="setVmPage(vm.page)"></ng-container>
 
     <h1 class="u-title">User Details</h1>
 
-    <div *ngIf="vm.loading" class="u-muted">Loading user...</div>
+    <!-- Skeleton Loader -->
+    <div
+      *ngIf="vm.loading"
+      class="details-card details-skeleton"
+      aria-busy="true"
+    >
+      <div class="avatar-skel"></div>
 
+      <div class="line-skel name-skel"></div>
+      <div class="line-skel meta-skel"></div>
+
+      <div class="divider skel-divider"></div>
+
+      <div class="line-skel email-skel"></div>
+    </div>
+
+    <!-- Error -->
     <div *ngIf="vm.error" class="error">
       Failed to load user. Please try again.
       <div class="error-actions">
@@ -20,6 +35,7 @@
       </div>
     </div>
 
+    <!-- Not Found -->
     <div *ngIf="vm.notFound" class="error">
       User not found.
       <div class="error-actions">
@@ -29,12 +45,15 @@
       </div>
     </div>
 
+    <!-- Data -->
     <div *ngIf="!vm.loading && !vm.error && !vm.notFound" class="details-card">
-      <img
-        class="avatar"
-        [src]="vm.data.data.avatar"
-        [alt]="fullName(vm.data.data)"
-      />
+      <div class="avatar-wrap">
+        <img
+          class="avatar"
+          [src]="vm.data.data.avatar"
+          [alt]="fullName(vm.data.data)"
+        />
+      </div>
 
       <div class="name">{{ fullName(vm.data.data) }}</div>
       <div class="meta">ID: {{ vm.data.data.id }}</div>
