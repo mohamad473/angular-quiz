@@ -33,6 +33,9 @@ export class UsersListPageComponent {
   private router = inject(Router);
   private usersService = inject(UsersService);
 
+  // Number of skeleton cards to render while loading
+  skeletonArray = Array.from({ length: 6 });
+
   // Reactive page number from query params
   private page$ = this.route.queryParamMap.pipe(
     map((pm) => {
@@ -67,10 +70,19 @@ export class UsersListPageComponent {
 
   constructor() {}
 
+  /**
+   * Navigate to a specific page of users.
+   * @param page Page number to navigate to
+   */
   goToPage(page: number): void {
     this.router.navigate(['/users'], { queryParams: { page } });
   }
 
+  /**
+   * Open user details page.
+   * @param id User ID
+   * @param page Current page number (for back navigation)
+   */
   openUser(id: number, page: number): void {
     this.router.navigate(['/users', id], { queryParams: { page } });
   }
