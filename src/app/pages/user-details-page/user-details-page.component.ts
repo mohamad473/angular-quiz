@@ -61,11 +61,6 @@ export class UserDetailsPageComponent {
   private router = inject(Router);
   private usersService = inject(UsersService);
 
-  /**
-   * Back button should preserve the page query param.
-   * We'll store the latest page in a local field so the top back button works
-   * even before vm$ emits (first paint).
-   */
   vmPageFromSnapshot = 1;
 
   private page$ = this.route.queryParamMap.pipe(
@@ -121,7 +116,6 @@ export class UserDetailsPageComponent {
               id,
             }),
             catchError((err) => {
-              // ReqRes returns 404 for missing users; treat that as notFound
               if (err?.status === 404) {
                 return of<DetailsVm>({
                   loading: false,
@@ -157,10 +151,6 @@ export class UserDetailsPageComponent {
     this.router.navigate(['/users'], { queryParams: { page } });
   }
 
-  /**
-   * Allows template to set vmPageFromSnapshot without extra async logic.
-   * Returns true so it can be used in an *ngIf-less ng-container.
-   */
   setVmPage(page: number): boolean {
     this.vmPageFromSnapshot = page;
     return true;

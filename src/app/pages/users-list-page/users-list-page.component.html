@@ -2,12 +2,19 @@
   <h1 class="u-title">Users</h1>
 
   <ng-container *ngIf="vm$ | async as vm">
-    <div *ngIf="vm.loading" class="loading">Loading users...</div>
+    <!-- Skeleton Loader -->
+    <div *ngIf="vm.loading" class="grid-wrap">
+      <div class="u-grid-cards">
+        <div class="user-card-skeleton" *ngFor="let _ of skeletonArray"></div>
+      </div>
+    </div>
 
+    <!-- Error -->
     <div *ngIf="vm.error" class="error">
       Failed to load users. Please try again.
     </div>
 
+    <!-- Data -->
     <div *ngIf="!vm.loading && !vm.error" class="grid-wrap">
       <div class="u-grid-cards">
         <app-user-card
@@ -24,7 +31,8 @@
           [disabled]="vm.data.page <= 1"
           (click)="goToPage(vm.data.page - 1)"
         >
-          ← Previous
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          Previous
         </button>
 
         <div class="page-info">
@@ -38,7 +46,8 @@
           [disabled]="vm.data.page >= vm.data.total_pages"
           (click)="goToPage(vm.data.page + 1)"
         >
-          Next →
+          Next
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </button>
       </div>
     </div>

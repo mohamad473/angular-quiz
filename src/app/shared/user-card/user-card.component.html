@@ -1,4 +1,11 @@
-<button class="card" type="button" (click)="cardClick.emit(user.id)">
+<button
+  class="card"
+  type="button"
+  (click)="cardClick.emit(user.id)"
+  [attr.aria-label]="
+    'Open details for ' + user.first_name + ' ' + user.last_name
+  "
+>
   <img
     class="avatar"
     [src]="user.avatar"

@@ -1,3 +1,5 @@
-<div class="loading-wrap" *ngIf="show$ | async">
-  <div class="loading-bar"></div>
+<div class="loading-container">
+  <div class="loading-wrap" [class.hidden]="!(show$ | async)">
+    <div class="loading-bar"></div>
+  </div>
 </div>

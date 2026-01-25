@@ -3,15 +3,13 @@
   background: transparent;
   color: var(--brand);
   cursor: pointer;
-  font-weight: 800;
   padding: 0;
   margin-bottom: var(--s-3);
-}
 
-.back-btn:hover {
-  text-decoration: underline;
+  &:hover {
+    text-decoration: underline;
+  }
 }
-
 .details-card {
   max-width: 640px;
   margin: 0 auto;
@@ -21,6 +19,12 @@
   background: var(--surface);
   padding: var(--s-6);
   text-align: center;
+}
+
+.avatar-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .avatar {
@@ -65,4 +69,64 @@
 
 .error-actions {
   margin-top: 10px;
+}
+
+// Skeleton loader for user details
+.details-skeleton {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background-size: 400% 100%;
+  animation: skel-shimmer 1.2s ease-in-out infinite;
+}
+
+.avatar-skel {
+  width: 140px;
+  border-radius: var(--r-pill);
+  height: 140px;
+  margin: 0 auto var(--s-4);
+  background: rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.line-skel {
+  height: 14px;
+  border-radius: 8px;
+  margin: 10px auto;
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.name-skel {
+  height: 18px;
+  width: 45%;
+}
+
+.meta-skel {
+  width: 28%;
+}
+
+.email-skel {
+  width: 55%;
+}
+
+.skel-divider {
+  background: rgba(15, 23, 42, 0.1);
+  opacity: 0.6;
+}
+
+@keyframes skel-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .details-skeleton {
+    animation: none;
+  }
 }

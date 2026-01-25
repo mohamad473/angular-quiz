@@ -7,9 +7,22 @@
 
     <div class="app-header__spacer"></div>
 
-    <div class="app-search" (keydown.escape)="closeDropdown()">
-      <div class="app-search__input-wrap">
+    <div class="app-search" #searchRoot>
+      <!-- Search button -->
+      <button
+        type="button"
+        class="search-icon-btn"
+        (click)="openSearch()"
+        *ngIf="!isSearchExpanded"
+        aria-label="Open search"
+      >
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+
+      <!--  search input -->
+      <div class="app-search__input-wrap" [class.expanded]="isSearchExpanded">
         <input
+          #searchInput
           class="app-search__input"
           [formControl]="searchControl"
           inputmode="numeric"
@@ -28,17 +41,17 @@
           (click)="clear()"
           aria-label="Clear search"
         >
-          ×
+          <i class="fa-solid fa-xmark | close-icon" aria-hidden="true"></i>
         </button>
       </div>
 
       <!-- Dropdown -->
-      <ng-container *ngIf="dropdownOpen">
-        <ng-container *ngIf="vm$ | async as vm">
+      <ng-container *ngIf="vm$ | async as vm">
+        <ng-container *ngIf="dropdownOpen">
           <div class="dropdown">
             <!-- loading -->
-            <div class="dropdown-row muted" *ngIf="vm.state === 'loading'">
-              Searching user #{{ vm.id }}...
+            <div class="dropdown-row loading" *ngIf="vm.state === 'loading'">
+              <span class="spinner" aria-hidden="true"></span>
             </div>
 
             <!-- found -->
@@ -56,11 +69,11 @@
               />
               <div class="result-meta">
                 <div class="result-title">
-                  #{{ vm.user.id }} {{ fullName(vm.user) }}
+                  {{ fullName(vm.user) }}
                 </div>
                 <div class="result-sub">{{ vm.user.email }}</div>
               </div>
-              <div class="result-action">Open</div>
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
             </button>
 
             <!-- not found -->

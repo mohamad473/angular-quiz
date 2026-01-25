@@ -1,22 +1,65 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+
   width: 100%;
-  border: 1px solid #e2e8f0;
-  background: #fff;
-  border-radius: 14px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--surface, #fff);
+  border-radius: var(--r-md, 14px);
   padding: 16px;
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+
+  box-shadow: var(--shadow-sm, 0 8px 24px rgba(15, 23, 42, 0.06));
+  transform: translateZ(0);
+  will-change: transform, box-shadow, border-color, filter;
+
   transition:
-    transform 120ms ease,
-    box-shadow 120ms ease;
+    transform 220ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 220ms cubic-bezier(0.2, 0, 0, 1),
+    filter 220ms cubic-bezier(0.2, 0, 0, 1);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+
+    background: radial-gradient(
+      800px circle at 50% 0%,
+      rgba(11, 77, 184, 0.1),
+      transparent 55%
+    );
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
 
   &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    transform: translateY(-4px) scale(1.01);
+    border-color: rgba(11, 77, 184, 0.3);
+
+    box-shadow: var(--shadow-md, 0 12px 28px rgba(15, 23, 42, 0.1));
+    filter: saturate(1.03);
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  &:active {
+    transform: translateY(-2px) scale(0.995);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 3px rgba(11, 77, 184, 0.28),
+      var(--shadow-md, 0 12px 28px rgba(15, 23, 42, 0.1));
   }
 
   .avatar {
@@ -24,19 +67,44 @@
     height: 84px;
     border-radius: 999px;
     object-fit: cover;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border, #e2e8f0);
     margin-bottom: 10px;
+
+    transition:
+      transform 220ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 220ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 220ms cubic-bezier(0.2, 0, 0, 1);
+
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+  }
+
+  &:hover .avatar {
+    transform: translateY(-1px) scale(1.03);
+    border-color: rgba(11, 77, 184, 0.25);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
   }
 
   .name {
-    font-weight: 800;
     font-size: 16px;
-    color: #0f172a;
+    color: var(--text, #0f172a);
+    letter-spacing: -0.1px;
   }
 
   .meta {
     margin-top: 4px;
     font-size: 13px;
-    color: #475569;
+    color: var(--muted, #475569);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before,
+  .card .avatar {
+    transition: none !important;
+    animation: none !important;
+  }
+  .card:hover {
+    transform: none;
   }
 }
