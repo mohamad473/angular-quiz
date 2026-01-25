@@ -8,22 +8,17 @@ import { inject } from '@angular/core';
 import { Observable, of, tap } from 'rxjs';
 import { HttpCacheStore } from './http-cache.store';
 
-const DEFAULT_TTL_MS = 5 * 60 * 1000; // 5 minutes
-const MAX_ENTRIES = 100; // prevent unbounded growth
+const DEFAULT_TTL_MS = 5 * 60 * 1000; //5 Min
+const MAX_ENTRIES = 100;
 
 function cacheKey(req: HttpRequest<unknown>): string {
-  // includes query params for list pages
   return req.urlWithParams;
 }
 
 function shouldCache(req: HttpRequest<unknown>): boolean {
   if (req.method !== 'GET') return false;
 
-  // Cache only reqres endpoints (avoid caching other APIs unintentionally)
   if (!req.url.includes('reqres.in/api/users')) return false;
-
-  // If you ever want opt-out:
-  // if (req.headers.has('x-skip-cache')) return false;
 
   return true;
 }
@@ -41,7 +36,7 @@ export const cacheInterceptor: HttpInterceptorFn = (
   const key = cacheKey(req);
   const cached = store.get(key);
 
-  // Cache HIT: return immediately (short-circuits other interceptors if placed first)
+  // Cache HIT: return immediately
   if (cached) {
     return of(cached);
   }

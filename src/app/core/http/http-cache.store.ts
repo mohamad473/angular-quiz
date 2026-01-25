@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
 
 type CacheEntry = {
-  expiry: number; // epoch ms
+  expiry: number;
   response: HttpResponse<unknown>;
 };
 
@@ -39,7 +39,7 @@ export class HttpCacheStore {
   prune(maxEntries: number): void {
     if (this.cache.size <= maxEntries) return;
 
-    // Simple pruning strategy: delete oldest-expiring entries first.
+    // delete oldest-expiring entries first.
     const entries = Array.from(this.cache.entries());
     entries.sort((a, b) => a[1].expiry - b[1].expiry);
 

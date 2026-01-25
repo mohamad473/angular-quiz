@@ -11,7 +11,6 @@ export class UsersService {
   private http = inject(HttpClient);
   private baseUrl = 'https://reqres.in/api';
 
-  // TODO: Use cashing
   getUsersPage(page: number): Observable<ReqResUsersPageResponse> {
     return this.http.get<ReqResUsersPageResponse>(`${this.baseUrl}/users`, {
       params: { page: String(page) },
