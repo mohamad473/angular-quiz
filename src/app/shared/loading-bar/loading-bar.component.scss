@@ -3,7 +3,7 @@
 
   .loading-wrap {
     height: 100%;
-    background: rgba(15, 23, 42, 0.12);
+    background: rgba(15, 23, 42, 0.18);
     overflow: hidden;
     opacity: 1;
     transition: opacity 120ms ease;
@@ -14,10 +14,16 @@
       background: linear-gradient(
         90deg,
         transparent,
+        color-mix(in srgb, var(--brand) 90%, white),
         var(--brand),
+        color-mix(in srgb, var(--brand) 90%, white),
         transparent
       );
-      animation: indeterminate 900ms ease-in-out infinite;
+      box-shadow:
+        0 0 6px rgba(0, 0, 0, 0.08),
+        0 0 12px color-mix(in srgb, var(--brand) 60%, white);
+
+      animation: indeterminate 800ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
   }
   .loading-wrap.hidden {
@@ -28,9 +34,20 @@
 
 @keyframes indeterminate {
   0% {
-    transform: translateX(-120%);
+    transform: translateX(-150%);
+  }
+  60% {
+    transform: translateX(120%);
   }
   100% {
     transform: translateX(220%);
+  }
+}
+
+// Reduce motion suport
+@media (prefers-reduced-motion: reduce) {
+  .loading-bar {
+    animation: none;
+    width: 100%;
   }
 }
